@@ -1,4 +1,7 @@
-"""Extrai o calendário da mística do Controle Popular para JSON, e monta o
+"""# ATENÇÃO: a fonte TS do portal traz títulos/resumos resumidos. Depois de
+# rodar este script, rode etl/enriquece-calendario.py <arquivo.doc> para
+# recuperar os verbetes completos do Calendário Histórico (MST).
+Extrai o calendário da mística do Controle Popular para JSON, e monta o
 bloco 'Mística do dia' na home do acervo."""
 import html
 import io

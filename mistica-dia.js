@@ -41,16 +41,24 @@
     return partes.join(' · ');
   }
 
+  function limita(texto, n) {
+    texto = (texto || '').trim();
+    if (texto.length <= n) { return texto; }
+    var corte = texto.slice(0, n);
+    var fim = Math.max(corte.lastIndexOf('. '), corte.lastIndexOf('! '), corte.lastIndexOf('? '));
+    return (fim > 120 ? corte.slice(0, fim + 1) : corte.replace(/\s+\S*$/, '') + '…');
+  }
+
   function artigo(e) {
     var ano = e.ano ? '<p class="mistica__ano">' + escapa(e.ano) + '</p>' : '';
     return '<article class="mistica__fato">' + ano +
       '<h3>' + escapa(e.titulo) + '</h3>' +
-      '<p class="mistica__texto">' + escapa(e.resumo) + '</p>' +
+      '<p class="mistica__texto">' + escapa(limita(e.resumo, 260)) + '</p>' +
       '<p class="mistica__fonte">' + escapa(fonteDe(e)) + '</p>' +
       '</article>';
   }
 
-  fetch('dados/calendario.json')
+  fetch('dados/calendario.json', { cache: 'no-cache' })
     .then(function (r) { return r.json(); })
     .then(function (lista) {
       var dia = hoje;

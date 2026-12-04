@@ -2796,3 +2796,8 @@ body.com-foto::before {
 /* Filtros temáticos do acervo (linha própria, abaixo dos tipos) */
 .fita__temas { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
 .fita__temas .chip-f { font-size: .78rem; }
+
+/* Texto longo da História do dia: leitura à esquerda, título centrado */
+.mistica__resumo { text-align: left; }
+.mistica__texto { text-align: left; }
+.mistica__fonte, .mistica__mais { text-align: center; }
