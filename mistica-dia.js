@@ -49,12 +49,21 @@
     return (fim > 120 ? corte.slice(0, fim + 1) : corte.replace(/\s+\S*$/, '') + '…');
   }
 
+  function fonteHtml(e) {
+    var texto = escapa(fonteDe(e));
+    if (e.url) {
+      texto += (texto ? ' · ' : '') +
+        '<a href="' + escapa(e.url) + '" target="_blank" rel="noopener">ver na fonte</a>';
+    }
+    return texto;
+  }
+
   function artigo(e) {
     var ano = e.ano ? '<p class="mistica__ano">' + escapa(e.ano) + '</p>' : '';
     return '<article class="mistica__fato">' + ano +
       '<h3>' + escapa(e.titulo) + '</h3>' +
       '<p class="mistica__texto">' + escapa(limita(e.resumo, 260)) + '</p>' +
-      '<p class="mistica__fonte">' + escapa(fonteDe(e)) + '</p>' +
+      '<p class="mistica__fonte">' + fonteHtml(e) + '</p>' +
       '</article>';
   }
 
@@ -102,7 +111,7 @@
       var resumo = campo('.mistica__resumo');
       if (resumo) { resumo.textContent = primeiro.resumo || ''; }
       var fonte = campo('.mistica__fonte');
-      if (fonte) { fonte.textContent = fonteDe(primeiro); }
+      if (fonte) { fonte.innerHTML = fonteHtml(primeiro); }
 
       // demais fatos do mesmo dia
       var extra = campo('.mistica__extra');
