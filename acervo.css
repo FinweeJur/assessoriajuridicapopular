@@ -2722,11 +2722,7 @@ main { padding-bottom: var(--e6); }
 /* Página que começa direto no hero também respira depois do topo fixo. */
 main > .hero:first-child { margin-top: var(--e4); }
 
-.mistica__extra-titulo {
-  margin: 0; font-size: .74rem; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--cp-text-soft);
-}
-
+/* ══ BLOCO UTILITÁRIOS (regenerado por este script) ══════════════════════ */
 /* História do dia: fatos do mesmo dia, com ano, texto completo e fonte */
 .mistica__ano-inline {
   display: inline-block; margin-right: 6px; padding: 1px 7px;
@@ -2749,6 +2745,10 @@ main > .hero:first-child { margin-top: var(--e4); }
 .mistica__texto {
   margin: 0 0 8px; font-size: .95rem; line-height: 1.65;
   color: var(--cp-text-soft); max-width: 68ch;
+}
+.mistica__extra-titulo {
+  margin: 0; font-size: .74rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--cp-text-soft);
 }
 .mistica__mais { margin: 18px 0 0; font-size: .86rem; }
 .mistica__mais a { font-weight: 700; }
@@ -2775,6 +2775,15 @@ body.com-foto::before {
     color-mix(in srgb, var(--cp-bg) 68%, transparent) 100%);
 }
 
+/* Filtros temáticos: linha própria, abaixo dos tipos */
+.fita__temas { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
+.fita__temas .chip-f { font-size: .78rem; }
+
+/* Texto longo da História do dia: leitura à esquerda, título centrado */
+.mistica__resumo { text-align: left; }
+.mistica__texto { text-align: left; }
+.mistica__fonte, .mistica__mais { text-align: center; }
+
 /* ── Faixa de fotos no topo de páginas sem hero ─────────────────────────── */
 .faixa-pagina {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2792,12 +2801,3 @@ body.com-foto::before {
   .faixa-pagina { grid-template-columns: 1fr 1fr; }
   .faixa-pagina figure:last-child { display: none; }
 }
-
-/* Filtros temáticos do acervo (linha própria, abaixo dos tipos) */
-.fita__temas { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
-.fita__temas .chip-f { font-size: .78rem; }
-
-/* Texto longo da História do dia: leitura à esquerda, título centrado */
-.mistica__resumo { text-align: left; }
-.mistica__texto { text-align: left; }
-.mistica__fonte, .mistica__mais { text-align: center; }

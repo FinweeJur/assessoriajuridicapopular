@@ -37,15 +37,16 @@ BENTO = [
     ("direitos-humanos.html", "Seção", "Direitos humanos", "136 textos", "predio", ""),
     ("movimentos-sociais.html", "Seção", "Movimentos sociais", "218 textos", "pessoas", ""),
     ("teoria-critica.html", "Seção", "Teoria crítica", "114 textos", "ideia", ""),
-    ("blog.html", "Em ordem", "Blog", "790 textos em 15 anos", "jornal", "bento__item--largo"),
     ("educacao-popular.html", "Seção", "Educação popular", "136 textos", "formatura", ""),
+    ("formacao.html", "Formação", "Conceitos e glossário", "6 temas · 18 verbetes", "dicionario", ""),
+    ("blog.html", "Em ordem", "Blog", "790 textos em 15 anos", "jornal", "bento__item--largo"),
     ("mistica.html", "Mística", "Textos, memória e poesia", "38 memórias · 135 poemas", "pena", ""),
-    ("biblioteca.html", "Biblioteca", "Acervos, obras e dossiês", "18 coleções", "livro", ""),
-    ("autores.html", "Quem escreve", "Autores", "30 pessoas", "pessoas", ""),
-    ("referencias-citadas.html", "Pesquisa", "Referências citadas", "524 fichas", "dicionario", ""),
-    ("rede.html", "Rede", "Parceiros e mapeamento", "40 AJUPs", "colunas", ""),
-    ("ia.html", "Pesquisa", "IA aplicada à AJP", "8 sínteses", "ideia", ""),
     ("poemas.html", "Antologia", "Poemas e Caderno", "135 poemas", "pena", ""),
+    ("autores.html", "Quem escreve", "Autores", "30 pessoas", "pessoas", ""),
+    ("biblioteca.html", "Biblioteca", "Acervos, obras e dossiês", "18 coleções", "livro", ""),
+    ("referencias-citadas.html", "Pesquisa", "Referências citadas", "524 fichas", "dicionario", ""),
+    ("ia.html", "Pesquisa", "IA aplicada à AJP", "8 sínteses", "ideia", ""),
+    ("rede.html", "Rede", "Parceiros e mapeamento", "40 AJUPs", "colunas", ""),
 ]
 
 
@@ -276,6 +277,7 @@ def ata_home(t):
 
 # ── 5. CSS ─────────────────────────────────────────────────────────────────
 CSS_EXTRA = '''
+/* ══ BLOCO UTILITÁRIOS (regenerado por este script) ══════════════════════ */
 /* História do dia: fatos do mesmo dia, com ano, texto completo e fonte */
 .mistica__ano-inline {
   display: inline-block; margin-right: 6px; padding: 1px 7px;
@@ -298,6 +300,10 @@ CSS_EXTRA = '''
 .mistica__texto {
   margin: 0 0 8px; font-size: .95rem; line-height: 1.65;
   color: var(--cp-text-soft); max-width: 68ch;
+}
+.mistica__extra-titulo {
+  margin: 0; font-size: .74rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--cp-text-soft);
 }
 .mistica__mais { margin: 18px 0 0; font-size: .86rem; }
 .mistica__mais a { font-weight: 700; }
@@ -324,6 +330,15 @@ body.com-foto::before {
     color-mix(in srgb, var(--cp-bg) 68%, transparent) 100%);
 }
 
+/* Filtros temáticos: linha própria, abaixo dos tipos */
+.fita__temas { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--borda); }
+.fita__temas .chip-f { font-size: .78rem; }
+
+/* Texto longo da História do dia: leitura à esquerda, título centrado */
+.mistica__resumo { text-align: left; }
+.mistica__texto { text-align: left; }
+.mistica__fonte, .mistica__mais { text-align: center; }
+
 /* ── Faixa de fotos no topo de páginas sem hero ─────────────────────────── */
 .faixa-pagina {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -347,7 +362,7 @@ body.com-foto::before {
 def ata_css():
     p = os.path.join(RAIZ, "acervo.css")
     css = io.open(p, encoding="utf-8").read()
-    start = css.find("/* ── Recortes de pessoas")
+    start = css.find("/* ══ BLOCO UTILITÁRIOS")
     if start >= 0:
         css = css[:start].rstrip() + "\n"
     css = css.rstrip() + "\n" + CSS_EXTRA
