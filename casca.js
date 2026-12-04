@@ -857,7 +857,7 @@
           observador.unobserve(entrada.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     Array.prototype.forEach.call(alvos, function (el) {
       el.classList.add('cai');
       observador.observe(el);

@@ -107,9 +107,6 @@ def poema_html(texto):
 
 
 def secao_poemas(poemas):
-    publicos = [p for p in poemas if p.get("dominio")]
-    autorizados = [p for p in poemas if not p.get("dominio")]
-
     def grupo(itens):
         itens = sorted(itens, key=lambda p: (sem_acento(p.get("autor") or ""),
                                              sem_acento(p.get("titulo") or "")))
@@ -141,13 +138,9 @@ def secao_poemas(poemas):
       <div class="secao__cabeca"><h2>Todas as poesias do portal</h2>
         <p class="secao__nota">%d poemas no Caderno de Poesias e na poesia do blogue.
         Abra o título para ler o texto integral.</p></div>
-      <h3 class="grupo-titulo">Domínio público (%d)</h3>
-      %s
-      <h3 class="grupo-titulo">Por autorização do responsável pelo site (%d)</h3>
       %s
     </section>""" % (
-        len(poemas), len(publicos), grupo(publicos),
-        len(autorizados), grupo(autorizados),
+        len(poemas), grupo(poemas),
     )
 
 
