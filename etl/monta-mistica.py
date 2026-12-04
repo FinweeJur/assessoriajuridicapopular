@@ -2,7 +2,7 @@
 
 A página funciona como hub de cultura de resistência:
 
-1. card “Mística do dia” (mesmo componente da home);
+1. card “História do dia” (mesmo componente da home);
 2. texto completo da equipe do 3º Acampamento do Levante (2023);
 3. texto completo de Ademar Bogo, “A mística: parte da vida e da luta”;
 4. memória e cultura: homenagens, crônicas, arte e datas que a rede celebra;
@@ -352,7 +352,7 @@ CARD = """
       <div class="mistica-cartao">
         <canvas class="beam-canvas" aria-hidden="true"></canvas>
         <span class="beam-core" aria-hidden="true"></span>
-        <h2 class="mistica__rotulo" id="mistica-titulo">Mística do dia</h2>
+        <h2 class="mistica__rotulo" id="mistica-titulo">História do dia</h2>
         <p class="mistica__data"></p>
         <h3 class="mistica__titulo"></h3>
         <p class="mistica__resumo"></p>

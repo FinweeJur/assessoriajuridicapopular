@@ -260,12 +260,6 @@ def monta_faixa():
                                 grupo(FAIXA_B), grupo(FAIXA_B, True))
 
 
-RECORTES = '''<div class="recortes" aria-hidden="true">
-          <img src="fotos/recortes/ricardo-pazello-u2.png" alt="" loading="lazy" />
-          <img src="fotos/recortes/miguel-baldez-u2.png" alt="" loading="lazy" />
-          <img src="fotos/recortes/jacques-alfonsin.png" alt="" loading="lazy" />
-        </div>'''
-
 
 def ata_home(t):
     # faixa
@@ -275,32 +269,38 @@ def ata_home(t):
         j = t.find("</p>", j) + 4
         k = t.find("</div>", j) + 6
         t = t[:i] + monta_faixa() + t[k:]
-    # recortes: remove versão antiga e insere a atual
-    m = re.search(r'\s*<div class="recortes" aria-hidden="true">.*?</div>', t, re.S)
-    if m:
-        t = t[:m.start()] + t[m.end():]
-    m = re.search(r'(<p class="inicio__acoes">.*?</p>)', t, re.S)
-    if m:
-        t = t[:m.end()] + "\n        " + RECORTES + t[m.end():]
+    # recortes de pessoas foram retirados da home a pedido do dono
+    t = re.sub(r'\s*<div class="recortes" aria-hidden="true">.*?</div>', '', t, flags=re.S)
     return t
 
 
 # ── 5. CSS ─────────────────────────────────────────────────────────────────
 CSS_EXTRA = '''
-/* ── Recortes de pessoas (PNG com transparência) ────────────────────────── */
-.recortes {
-  display: flex; align-items: flex-end; gap: clamp(4px, 1.2vw, 14px);
-  margin: var(--e4) 0 0; padding: 0;
-  filter: saturate(.9);
+/* História do dia: fatos do mesmo dia, com ano, texto completo e fonte */
+.mistica__ano-inline {
+  display: inline-block; margin-right: 6px; padding: 1px 7px;
+  border-radius: 999px; border: 1px solid var(--borda);
+  font-family: var(--font-body); font-size: .78rem; font-weight: 700;
+  color: var(--cp-primary); vertical-align: middle;
 }
-.recortes img {
-  height: clamp(104px, 15vw, 168px); width: auto; display: block;
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .3));
-  opacity: .93;
+.mistica__extra {
+  margin-top: 18px; display: grid; gap: 16px; text-align: left;
 }
-.recortes img:nth-child(1) { height: clamp(112px, 16vw, 180px); }
-.recortes img:nth-child(3) { height: clamp(92px, 13vw, 148px); }
-@media (max-width: 620px) { .recortes { gap: 4px; } .recortes img { height: 88px; } }
+.mistica__fato { border-top: 1px dashed var(--borda); padding-top: 14px; }
+.mistica__fato h3 {
+  font-family: var(--font-display); font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.4; margin: 0 0 6px;
+}
+.mistica__ano {
+  margin: 0 0 4px; font-size: .74rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--cp-primary);
+}
+.mistica__texto {
+  margin: 0 0 8px; font-size: .95rem; line-height: 1.65;
+  color: var(--cp-text-soft); max-width: 68ch;
+}
+.mistica__mais { margin: 18px 0 0; font-size: .86rem; }
+.mistica__mais a { font-weight: 700; }
 
 /* ── Fundo de página opcional (desligado por omissão) ───────────────────── */
 body.com-foto::before {
