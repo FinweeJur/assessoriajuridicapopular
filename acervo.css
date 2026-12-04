@@ -2722,6 +2722,20 @@ main { padding-bottom: var(--e6); }
 /* Página que começa direto no hero também respira depois do topo fixo. */
 main > .hero:first-child { margin-top: var(--e4); }
 
+
+/* Teses e dissertações (BDTD) */
+.tese h3 { font-size: 1rem; line-height: 1.35; }
+.tese h3 a { text-decoration: none; }
+.tese h3 a:hover, .tese h3 a:focus-visible { text-decoration: underline; }
+.tese__meta { margin: 6px 0 10px; font-size: .8rem; color: var(--cp-text-soft); }
+.tese__resumo summary {
+  cursor: pointer; font-size: .82rem; font-weight: 700; color: var(--cp-primary);
+  min-height: 32px; display: flex; align-items: center;
+}
+.tese__resumo p { margin: 8px 0 0; font-size: .88rem; line-height: 1.6;
+  color: var(--cp-text-soft); max-width: 70ch; }
+.tese__fonte { margin: 10px 0 0; font-size: .8rem; }
+
 /* ══ BLOCO UTILITÁRIOS (regenerado por este script) ══════════════════════ */
 /* História do dia: fatos do mesmo dia, com ano, texto completo e fonte */
 .mistica__ano-inline {
