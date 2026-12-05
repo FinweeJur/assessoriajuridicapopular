@@ -275,6 +275,10 @@ REFERENCIAS = [
      "https://www.youtube.com/results?search_query=Calle+13+Latinoamerica", "Latinoamérica, Calle 13"),
     ("Mil faces de um homem leal",
      "https://www.youtube.com/results?search_query=Racionais+Mil+faces+de+um+homem+leal", "Racionais MC's"),
+    ("#LevanteNoConune | Resistir, indignar", "https://youtu.be/Ox55ugW1VeI",
+     "Levante Popular da Juventude"),
+    ("RAP RESISTÊNCIA", "https://youtu.be/2a4S-YGT8yY",
+     "Levante Popular da Juventude"),
     ("(4)", "https://www.marxists.org/portugues/marx/1867/ocapital-v1/", "Karl Marx, O Capital"),
 ]
 
@@ -290,6 +294,15 @@ def liga_referencias(html_texto):
             novo = ('<a href="%s" target="_blank" rel="noopener" title="%s">%s</a>'
                     % (url, titulo, texto))
             html_texto = html_texto.replace(texto, novo)
+    return html_texto
+
+
+def separa_blocos(html_texto):
+    """Dá uma linha em branco entre livros, filmes e músicas."""
+    html_texto = html_texto.replace("Recomendações: <br />Livros:",
+                                    "Recomendações:<br /><br />Livros:", 1)
+    html_texto = html_texto.replace("<br />Filme:", "<br /><br />Filme:", 1)
+    html_texto = html_texto.replace("<br />Músicas:", "<br /><br />Músicas:", 1)
     return html_texto
 
 
@@ -362,7 +375,7 @@ def monta_artigo():
       <p class="compartilhar__status" data-status role="status" aria-live="polite" data-visivel="false"></p>
     </section>
   </article>""" % (
-        liga_referencias(texto_integral(corpo_mistica)), DOC_MISTICA,
+        separa_blocos(liga_referencias(texto_integral(corpo_mistica))), DOC_MISTICA,
         liga_referencias(texto_integral(corpo_bogo)), DOC_BOGO,
         secao_memoria_cultura(),
         secao_poemas(poemas),
