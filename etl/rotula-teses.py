@@ -26,8 +26,7 @@ ROTULOS = [
     ("Povos indígenas", [r"indigena", r"povos originarios", r"aldeia", r"demarcac",
                          r"terras indigenas"]),
     ("Quilombolas", [r"quilombola", r"quilombo", r"remanescent"]),
-    ("Movimentos sociais", [r"movimento social", r"movimentos sociais", r"mobilizac",
-                            r"protesto", r"manifestac"]),
+    ("Movimentos sociais", [r"\bmovimentos? sociais?\b"]),
     ("Assessoria jurídica popular", [r"assessoria juridica", r"ajup", r"advocacia popular",
                                      r"advogad[oa] popular"]),
     ("Direito insurgente", [r"direito insurgente", r"insurgencia", r"insurgente"]),
@@ -35,7 +34,10 @@ ROTULOS = [
     ("Pluralismo jurídico", [r"pluralismo juridico"]),
     ("Educação popular", [r"educacao popular", r"pedagogia", r"paulo freire"]),
     ("Educação jurídica", [r"ensino juridico", r"educacao juridica", r"formacao juridica"]),
-    ("Gênero", [r"genero", r"mulher", r"feminis", r"patriarcado"]),
+    ("Gênero", [r"mulheres?\b", r"feminis", r"patriarcado",
+                 r"identidade de genero", r"violencia de genero",
+                 r"relacoes de genero", r"estudos de genero",
+                 r"igualdade de genero"]),
     ("Racismo", [r"racismo", r"racial", r"negritude", r"populacao negra"]),
     ("Trabalho", [r"trabalhista", r"sindical", r"precariz", r"uberiz", r"greve"]),
     ("Criminalização", [r"criminalizac", r"encarcera", r"prisao", r"penal"]),
@@ -52,6 +54,7 @@ ROTULOS = [
 ]
 
 RE = [(rotulo, [re.compile(p) for p in pats]) for rotulo, pats in ROTULOS]
+PRIORIDADE = {r: i for i, (r, _) in enumerate(ROTULOS)}
 
 
 def norm(s):
@@ -74,7 +77,7 @@ for i in d["itens"]:
                       "Saúde", "Alimentação", "Arte e cultura"} and hits < 2:
             continue
         achados.append((hits, rotulo))
-    achados.sort(key=lambda x: -x[0])
+    achados.sort(key=lambda x: (-x[0], PRIORIDADE[x[1]]))
     achados = [r for _, r in achados]
     # não repete o tema da seção e limita a três
     achados = [a for a in achados if norm(a) != norm(i.get("tema"))]
