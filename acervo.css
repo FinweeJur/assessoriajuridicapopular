@@ -2755,6 +2755,17 @@ main > .hero:first-child { margin-top: var(--e4); }
 .assistente__status { margin: 14px 0; }
 .assistente__lista { gap: 12px; }
 
+
+/* Imagem do original que não carrega mais */
+figure.indisponivel {
+  border: 1px dashed var(--borda); border-radius: var(--raio);
+  padding: 14px 16px; background: color-mix(in srgb, var(--cp-surface) 30%, transparent);
+}
+.imagem-indisponivel {
+  margin: 0; font-size: .84rem; color: var(--cp-text-soft);
+}
+.imagem-indisponivel a { font-weight: 600; }
+
 /* ══ BLOCO UTILITÁRIOS (regenerado por este script) ══════════════════════ */
 /* História do dia: fatos do mesmo dia, com ano, texto completo e fonte */
 .mistica__ano-inline {
