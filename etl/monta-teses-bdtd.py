@@ -111,6 +111,9 @@ corpo = """
     %s
     <section class="secao" aria-labelledby="como-titulo">
       <div class="secao__cabeca"><h2 id="como-titulo">Como procurar mais</h2></div>
+      <p>As pesquisas sobre as lutas do acervo — terra, moradia, barragens,
+      mineração, povos indígenas, quilombolas — estão em
+      <a href="teses-lutas.html">Lutas: teses e dissertações</a>.</p>
       <p>Use a BDTD para busca livre por autor, programa ou palavra-chave, e o
       acervo AJP para os textos que discutem essas pesquisas:
       <a href="acervo.html">todos os textos</a> ·
