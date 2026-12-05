@@ -32,7 +32,7 @@ def resumo_ok(t):
 
 
 d = json.load(io.open(DADOS, encoding="utf-8"))
-itens = [i for i in d["itens"] if resumo_ok(i.get("resumo"))]
+itens = list(d["itens"])
 
 grupos = {}
 for i in itens:
@@ -47,18 +47,29 @@ def cartao(i):
     autores = ", ".join(i.get("autores") or []) or "Autoria não informada"
     meta = " · ".join(x for x in [autores, i.get("instituicao"),
                                   i.get("ano")] if x)
+    palavras = "".join('<span class="tese__palavra">%s</span>' % esc(p)
+                        for p in (i.get("palavras_chave") or [])[:6])
+    tags = ('<p class="tese__palavras">%s</p>' % palavras) if palavras else ""
+    acesso = ""
+    if i.get("acesso"):
+        acesso = ('<a href="%s" target="_blank" rel="noopener">Texto completo</a> · '
+                  % esc(i["acesso"]))
+    if len((i.get("resumo") or "").strip()) >= 60:
+        corpo_resumo = ('<details class="tese__resumo"><summary>Ler o resumo</summary>'
+                        '<p>%s</p></details>' % esc(i["resumo"]))
+    else:
+        corpo_resumo = ('<p class="tese__sem-resumo">Resumo não informado na BDTD. '
+                        'Abra o registro para consultar o texto.</p>')
     return """
     <article class="cartao tese">
       <span class="etiqueta">%s</span>
       <h3><a href="%s" target="_blank" rel="noopener">%s</a></h3>
       <p class="tese__meta">%s</p>
-      <details class="tese__resumo">
-        <summary>Ler o resumo</summary>
-        <p>%s</p>
-      </details>
-      <p class="tese__fonte"><a href="%s" target="_blank" rel="noopener">Abrir na BDTD</a></p>
+      %s
+      %s
+      <p class="tese__fonte">%s<a href="%s" target="_blank" rel="noopener">Abrir na BDTD</a></p>
     </article>""" % (esc(i.get("tipo")), esc(i["url"]), esc(i["titulo"]),
-                     esc(meta), esc(i["resumo"]), esc(i["url"]))
+                     esc(meta), tags, corpo_resumo, acesso, esc(i["url"]))
 
 
 blocos = []
@@ -83,17 +94,19 @@ corpo = """
     <div class="hero__interno">
       <p class="olho"><span class="olho__ponto" aria-hidden="true"></span>Biblioteca</p>
       <h1>Teses e dissertações</h1>
-      <p class="lead">%d pesquisas de mestrado e doutorado sobre os temas do acervo,
-      colhidas na Biblioteca Digital Brasileira de Teses e Dissertações (BDTD/IBICT).</p>
+      <p class="lead">%d pesquisas de mestrado e doutorado sobre assessoria jurídica
+      popular, AJUP, Direito Achado na Rua, Direito Achado no Rio e direito insurgente,
+      colhidas na BDTD (IBICT).</p>
     </div>
   </section>
   <div class="miolo">
-    <p class="colecao__nota">Levantamento feito na BDTD por assunto, em
-    <time datetime="2026-12-04">4 de dezembro de 2026</time>: assessoria jurídica
-    popular, advocacia popular, Direito Achado na Rua, direito insurgente,
-    pluralismo jurídico, educação popular, movimentos sociais, terra, moradia,
-    barragens, mineração, povos indígenas, quilombolas e conflitos fundiários.
-    O resumo é o da própria BDTD; o link leva ao registro original.</p>
+    <p class="colecao__nota">Levantamento feito na BDTD em
+    <time datetime="2026-12-05">5 de dezembro de 2026</time>, com busca em frase
+    e sem teto de resultados: assessoria jurídica popular, assessoria jurídica
+    universitária popular (AJUP), Direito Achado na Rua, Direito Achado no Rio e
+    direito insurgente, além de advocacia popular. Cada ficha traz o resumo da
+    BDTD, as palavras-chave do vocabulário do acervo, o link do registro e, quando
+    a instituição informa, o link do texto completo.</p>
     <nav class="colecao__atalhos" aria-label="Temas">%s</nav>
     %s
     <section class="secao" aria-labelledby="como-titulo">

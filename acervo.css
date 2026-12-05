@@ -2734,6 +2734,13 @@ main > .hero:first-child { margin-top: var(--e4); }
 }
 .tese__resumo p { margin: 8px 0 0; font-size: .88rem; line-height: 1.6;
   color: var(--cp-text-soft); max-width: 70ch; }
+.tese__palavras { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+.tese__palavra {
+  font-size: .68rem; letter-spacing: .04em; text-transform: lowercase;
+  padding: 2px 7px; border: 1px solid var(--borda); border-radius: 999px;
+  color: var(--cp-text-soft);
+}
+.tese__sem-resumo { margin: 0 0 10px; font-size: .85rem; color: var(--cp-text-soft); }
 .tese__fonte { margin: 10px 0 0; font-size: .8rem; }
 
 /* ══ BLOCO UTILITÁRIOS (regenerado por este script) ══════════════════════ */
