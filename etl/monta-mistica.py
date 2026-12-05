@@ -260,6 +260,39 @@ def secao_memoria_cultura():
     </section>""" % ("".join(atalhos), "\n".join(blocos))
 
 
+REFERENCIAS = [
+    ("A montanha é mais que uma imensa estepe verde",
+     "https://www.expressaopopular.com.br/", "Editora Expressão Popular"),
+    ("Mayombe", "https://www.google.com/search?tbm=bks&q=Mayombe+Pepetela", "Mayombe, de Pepetela"),
+    ("Torto Arado", "https://www.todavia.com.br/", "Torto Arado, de Itamar Vieira Junior"),
+    ("Boletim Tricontinental", "https://thetricontinental.org/", "Instituto Tricontinental"),
+    ("Judas e o Messias Negro",
+     "https://www.netflix.com/search?q=Judas%20e%20o%20Messias%20Negro", "filme na Netflix"),
+    ("Marighella", "https://www.youtube.com/results?search_query=Marighella+filme", "filme Marighella"),
+    ("Baiana System - Sulamericano",
+     "https://www.youtube.com/results?search_query=BaianaSystem+Sulamericano", "Sulamericano, BaianaSystem"),
+    ("Calle 13 - Latinoamerica",
+     "https://www.youtube.com/results?search_query=Calle+13+Latinoamerica", "Latinoamérica, Calle 13"),
+    ("Mil faces de um homem leal",
+     "https://www.youtube.com/results?search_query=Racionais+Mil+faces+de+um+homem+leal", "Racionais MC's"),
+    ("(4)", "https://www.marxists.org/portugues/marx/1867/ocapital-v1/", "Karl Marx, O Capital"),
+]
+
+
+def liga_referencias(html_texto):
+    """Transforma obras citadas em links (fonte gratuita ou onde encontrar)."""
+    for texto, url, titulo in REFERENCIAS:
+        if texto == "(4)":
+            novo = ('(4 — <a href="%s" target="_blank" rel="noopener" '
+                    'title="Karl Marx, O Capital">Karl Marx, O Capital</a>)' % url)
+            html_texto = html_texto.replace(texto, novo, 1)
+        else:
+            novo = ('<a href="%s" target="_blank" rel="noopener" title="%s">%s</a>'
+                    % (url, titulo, texto))
+            html_texto = html_texto.replace(texto, novo)
+    return html_texto
+
+
 def monta_artigo():
     mistica = blocos(os.path.join(FONTES, "mistica.txt"))
     bogo = blocos(os.path.join(FONTES, "citacao.txt"))
@@ -329,8 +362,8 @@ def monta_artigo():
       <p class="compartilhar__status" data-status role="status" aria-live="polite" data-visivel="false"></p>
     </section>
   </article>""" % (
-        texto_integral(corpo_mistica), DOC_MISTICA,
-        texto_integral(corpo_bogo), DOC_BOGO,
+        liga_referencias(texto_integral(corpo_mistica)), DOC_MISTICA,
+        liga_referencias(texto_integral(corpo_bogo)), DOC_BOGO,
         secao_memoria_cultura(),
         secao_poemas(poemas),
         secao_calendario(calendario),
