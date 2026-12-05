@@ -324,11 +324,11 @@
       '<label class="assistente__tema"><span>Tema</span>' +
       '<select data-assistente-tema aria-label="Tema do site"></select></label>' +
       '</div>' +
-      '<p class="assistente__nota">Busca nos 713 textos e devolve trechos com autor, ano e link. <a href="dados/prompt-ia.md" target="_blank" rel="noopener">Como respondo</a>.</p>' +
+      '<p class="assistente__nota">Busca nos 790 textos e devolve trechos com autor, ano e link. <a href="dados/prompt-ia.md" target="_blank" rel="noopener">Como respondo</a>.</p>' +
+      '<div class="assistente__curadas" data-assistente-curadas></div>' +
       '<form class="assistente__form"><label class="sr-only" for="assistente-campo">Sua pergunta</label>' +
       '<input id="assistente-campo" type="search" placeholder="Ex.: o que é assessoria jurídica popular?" autocomplete="off" />' +
       '<button type="submit">Buscar</button></form>' +
-      '<div class="assistente__curadas" data-assistente-curadas></div>' +
       '<p class="assistente__status" role="status" aria-live="polite"></p>' +
       '<ul class="assistente__lista"></ul></div>';
     document.body.appendChild(painel);
@@ -339,6 +339,10 @@
     var indice = null;
     var curadas = [];
     var curadasBox = painel.querySelector('[data-assistente-curadas]');
+
+    function escondeCuradas() {
+      if (curadasBox) { curadasBox.hidden = true; }
+    }
 
     // Ajustes de leitura: fonte e tema, reaproveitando a barra do topo.
     var selTema = painel.querySelector('[data-assistente-tema]');
@@ -386,6 +390,7 @@
 
     function mostraCurada(q) {
       if (!q) { return; }
+      escondeCuradas();
       status.textContent = 'Resposta curada.';
       var links = (q.links || []).map(function (l) {
         var externo = /^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : '';
@@ -412,6 +417,10 @@
       });
     }
 
+
+    campo.addEventListener('input', function () {
+      if (curadasBox) { curadasBox.hidden = campo.value.trim().length > 0; }
+    });
 
     var semAcento = function (t) {
       return (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -481,6 +490,7 @@
     });
     painel.querySelector('.assistente__form').addEventListener('submit', function (ev) {
       ev.preventDefault();
+      escondeCuradas();
       var pergunta = campo.value.trim();
       if (!pergunta) { return; }
       var alvo = semAcento(pergunta);
