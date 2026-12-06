@@ -57,8 +57,7 @@
 
 
     dial.querySelector('[data-dial-radio]').addEventListener('click', function () {
-      var b = document.querySelector('.radio-flut__botao');
-      if (b) { b.click(); }
+      document.dispatchEvent(new CustomEvent('radio:abrir-painel'));
       fechaDial();
     });
     dial.querySelector('[data-dial-perguntar]').addEventListener('click', function () {
@@ -521,10 +520,31 @@
     if (!botao) { return; }
     // Evita dois toggles no mesmo clique.
     botao.removeAttribute('data-radio-toggle');
-    botao.addEventListener('click', function () {
-      var aberto = caixa.dataset.aberto === 'true';
-      caixa.dataset.aberto = String(!aberto);
-      botao.setAttribute('aria-expanded', String(!aberto));
+
+    function abrePainel() {
+      caixa.dataset.aberto = 'true';
+      botao.setAttribute('aria-expanded', 'true');
+    }
+
+    // Cancelar o clique evita que algum handler antigo feche o painel.
+    botao.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (caixa.dataset.ativo === 'true') {
+        // Rádio ligada: o ícone vira play/pause.
+        document.dispatchEvent(new CustomEvent('radio:alternar'));
+        return;
+      }
+      // Primeiro clique: abre a lista e toca a Brasil de Fato.
+      abrePainel();
+      document.dispatchEvent(new CustomEvent('radio:tocar-padrao'));
+    });
+
+    // O menu + abre a lista sem interromper nem alternar o som.
+    document.addEventListener('radio:abrir-painel', function () {
+      abrePainel();
+      if (caixa.dataset.ativo !== 'true') {
+        document.dispatchEvent(new CustomEvent('radio:tocar-padrao'));
+      }
     });
     if (fechar) {
       fechar.addEventListener('click', function () {

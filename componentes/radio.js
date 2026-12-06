@@ -289,6 +289,7 @@
       }
     }
 
+    raiz.dataset.ativo = atual ? "true" : "false";
     if (botaoFlut) {
       botaoFlut.dataset.tocando = tocando ? "true" : "false";
       botaoFlut.setAttribute(
@@ -297,6 +298,18 @@
           ? "Pausar " + (atual ? atual.nome : "a rádio")
           : "Ouvir " + (atual ? atual.nome : "a rádio")
       );
+      botaoFlut.setAttribute(
+        "data-dica",
+        tocando ? "Pausar a rádio" : (atual ? "Retomar a rádio" : "Abrir a rádio")
+      );
+      var ico = botaoFlut.querySelector('[aria-hidden="true"]');
+      if (ico) {
+        if (atual) {
+          ico.innerHTML = tocando ? ICO_PAUSE : ICO_PLAY;
+        } else if (ico.querySelector("svg")) {
+          ico.textContent = "📻";
+        }
+      }
     }
   }
 
@@ -764,4 +777,13 @@
 
   /* Saiu da página? O áudio não pode continuar no fone de ninguém. */
   window.addEventListener("pagehide", pararTudo);
+
+  /* A casca cuida de abrir o painel; aqui só toca/pausa. */
+  document.addEventListener("radio:alternar", function () {
+    if (atual) { escolhe(atual); } else { toca(estacaoPadrao()); }
+  });
+  document.addEventListener("radio:tocar-padrao", function () {
+    if (!atual) { toca(estacaoPadrao()); }
+    else if (!tocando) { escolhe(atual); }
+  });
 })();

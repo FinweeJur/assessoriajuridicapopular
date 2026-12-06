@@ -25,10 +25,10 @@
 
 /* Painel: largura do portal (23rem), duas colunas e teto de altura. */
 .radio-flut__painel {
-  position: relative; display: none;
+  position: absolute; left: 0; bottom: calc(100% + 8px); display: none;
   width: min(calc(100vw - 2rem), 23rem);
-  max-height: min(40rem, calc(100vh - 10rem));
-  max-height: min(40rem, calc(100dvh - 10rem));
+  max-height: min(40rem, calc(100vh - 13rem));
+  max-height: min(40rem, calc(100dvh - 13rem));
   flex-direction: row;
   overflow: hidden;
   border: 1px solid var(--cp-border);
@@ -269,3 +269,9 @@
 }
 
 .radio-flut__fechar:hover { color: var(--cp-primary); background: var(--cp-surface-2); }
+
+/* Ícone play/pause dentro do botão flutuante */
+.radio-flut__botao svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+/* Com a rádio ligada, o botão flutuante vira play/pause e fica sempre visível */
+.radio-flut[data-ativo=true] .radio-flut__botao { display: inline-flex !important; pointer-events: auto; }
